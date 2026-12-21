@@ -364,6 +364,10 @@ CGAffineTransform CGAffineTransformAndScaleMake(CGFloat sx, CGFloat sy, CGFloat 
 {
 	if (!_resourceBundle)
 	{
+#if SWIFT_PACKAGE
+		// get resource bundle via macro
+		NSString *resourceBundlePath = [SWIFTPM_MODULE_BUNDLE bundlePath];
+#else
 		NSBundle *bundle = [NSBundle bundleForClass:[self class]];
 		NSString *resourceBundlePath = [bundle pathForResource:@"DTLoupe" ofType:@"bundle"];
 		
@@ -373,6 +377,7 @@ CGAffineTransform CGAffineTransformAndScaleMake(CGFloat sx, CGFloat sy, CGFloat 
 			bundle = [NSBundle mainBundle];
 			resourceBundlePath = [bundle pathForResource:@"DTLoupe" ofType:@"bundle"];
 		}
+#endif
 		
 		NSAssert(resourceBundlePath, @"DTLoupe.bundle is missing from app bundle. Please make sure that you include it in your app's resources or embed the DTRichTextEditor.framework");
 		
